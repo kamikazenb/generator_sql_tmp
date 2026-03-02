@@ -231,11 +231,25 @@ public class LoopNode : Node
 }
 
 /// <summary>Renders children on every iteration EXCEPT the first.</summary>
-public class ExceptFirstLoopNode : Node
+public class noFirstNode : Node
 {
     public override string Render(Context ctx)
     {
         if (ctx.TryGet("__first", out var v) && v is bool isFirst && isFirst)
+            return "";
+
+        var sb = new System.Text.StringBuilder();
+        foreach (var node in Children)
+            sb.Append(node.Render(ctx));
+        return sb.ToString();
+    }
+}
+/// <summary>Renders children on every iteration EXCEPT the last.</summary>
+public class NoLastNode : Node
+{
+    public override string Render(Context ctx)
+    {
+        if (ctx.TryGet("__last", out var v) && v is bool isLast && isLast)
             return "";
 
         var sb = new System.Text.StringBuilder();
@@ -352,15 +366,16 @@ public static class Preprocessor
 public class TagRegistry
 {
     private readonly HashSet<string> _blockTags =
-        ["loop", "ExceptFirstLoop", "LastLoop", "if", "oneline"];
+        ["loop", "noFirst", "noLast", "LastLoop", "if", "oneline"];
 
     private readonly Dictionary<string, Func<string[], Node>> _factories = new()
     {
-        ["loop"]            = args => new LoopNode(args),
-        ["ExceptFirstLoop"] = _    => new ExceptFirstLoopNode(),
-        ["LastLoop"]        = _    => new LastLoopNode(),
-        ["if"]              = args => new IfNode(args),
-        ["oneline"]         = _    => new OnelineNode(),
+        ["loop"]      = args => new LoopNode(args),
+        ["noFirst"]   = _    => new noFirstNode(),
+        ["noLast"]    = _    => new NoLastNode(),
+        ["LastLoop"]  = _    => new LastLoopNode(),
+        ["if"]        = args => new IfNode(args),
+        ["oneline"]   = _    => new OnelineNode(),
     };
 
     public bool IsBlockTag(string name) => _blockTags.Contains(name);
