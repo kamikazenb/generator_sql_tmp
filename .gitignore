@@ -1,0 +1,39 @@
+# Build folders
+bin/
+obj/
+
+# NuGet
+/packages/
+
+# Rider
+.idea/
+*.sln.iml
+*.DotSettings.user
+riderModule.iml
+
+# ReSharper
+_ReSharper.Caches/
+*.ReSharper
+*.DotSettings.user
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio build results
+Debug/
+Release/
+x64/
+x86/
+[Bb]uild/
+[Oo]bj/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
