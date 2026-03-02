@@ -6,4 +6,18 @@ public partial class Form1 : Form
     {
         InitializeComponent();
     }
+
+    private void button1_Click(object sender, EventArgs e)
+    {
+        
+        try
+        {
+            Convertor convertor = new Convertor(rtbInput.Text);
+            rtbOutput.Text = convertor.Render();
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception); 
+        }
+    }
 }

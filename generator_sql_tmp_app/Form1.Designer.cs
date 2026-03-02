@@ -79,6 +79,7 @@ partial class Form1
         button1.TabIndex = 0;
         button1.Text = "Convert";
         button1.UseVisualStyleBackColor = true;
+        button1.Click += button1_Click;
         // 
         // rtbInput
         // 
