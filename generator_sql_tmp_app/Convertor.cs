@@ -1,5 +1,5 @@
 namespace generator_sql_tmp_app;
- 
+
 public class Convertor
 {
     private readonly string _text;
@@ -11,9 +11,12 @@ public class Convertor
         _registry = new TagRegistry();
     }
 
+    public TagRegistry Registry => _registry;
+
     public string Render()
     {
         var tokens = Tokenizer.Tokenize(_text);
+        Tokenizer.StripBlockTagLines(tokens, _registry);
         var queue = new Queue<Token>(tokens);
         var root = Parser.ParseBlock(queue, _registry);
         var ctx = new Context();
@@ -48,7 +51,6 @@ public static class Tokenizer
 
             if (openIdx == -1)
             {
-                // rest is plain text
                 tokens.Add(new Token { Type = TokenType.Text, Value = input[pos..] });
                 break;
             }
@@ -67,14 +69,92 @@ public static class Tokenizer
             {
                 Type = TokenType.Tag,
                 Value = inner,
-                Name = parts[0],
-                Args = parts.Length > 1 ? parts[1..] : []
+                Name  = parts[0],
+                Args  = parts.Length > 1 ? parts[1..] : []
             });
 
             pos = closeIdx + 2;
         }
 
         return tokens;
+    }
+
+    /// <summary>
+    /// Post-process pass: remove the newlines on the same line as block tags.
+    ///
+    /// OPEN tag  e.g. {{loop i 1 10}}:
+    ///   - strip trailing newline from text BEFORE  (rest of that line)
+    ///   - strip leading  newline from text AFTER   (tag's own line-break)
+    ///
+    /// CLOSE tag  e.g. {{/loop}}:
+    ///   - strip trailing newline from text BEFORE  (tag's own line-break)
+    ///   - do NOT touch text after — that belongs to the next content line
+    /// </summary>
+    public static void StripBlockTagLines(List<Token> tokens, TagRegistry registry)
+    {
+        for (int i = 0; i < tokens.Count; i++)
+        {
+            var t = tokens[i];
+            if (t.Type != TokenType.Tag) continue;
+
+            string logicalName = t.Name.TrimStart('/');
+            if (!registry.IsBlockTag(logicalName)) continue;
+
+            bool isClose = registry.IsCloseTag(t.Name);
+
+            // Only open tags strip surrounding newlines.
+            // Close tags strip nothing — their trailing \n is the iteration separator.
+            if (!isClose)
+            {
+                // strip the newline at end of text before this open tag
+                if (i > 0 && tokens[i - 1].Type == TokenType.Text)
+                    tokens[i - 1].Value = StripTrailingNewline(tokens[i - 1].Value);
+
+                // strip the newline at start of text after this open tag
+                if (i < tokens.Count - 1 && tokens[i + 1].Type == TokenType.Text)
+                    tokens[i + 1].Value = StripLeadingNewline(tokens[i + 1].Value);
+            }
+        }
+    }
+
+    // Strips the trailing newline ONLY if the last line contains nothing but whitespace
+    // (i.e. the block tag is alone on its own line).
+    //
+    // "content\n   \n"  →  "content\n"   ← tag on its own line, strip it
+    // "content\n"       →  "content\n"   ← tag follows real content, keep
+    private static string StripTrailingNewline(string s)
+    {
+        int end = s.Length - 1;
+
+        // must end with \n
+        if (end < 0 || s[end] != '\n') return s;
+        end--;
+        if (end >= 0 && s[end] == '\r') end--;  // handle \r\n
+
+        // walk back over horizontal whitespace on this last line
+        int scan = end;
+        while (scan >= 0 && (s[scan] == ' ' || s[scan] == '\t')) scan--;
+
+        // tag is alone on its line only if we hit a newline or the start of string
+        if (scan < 0 || s[scan] == '\n' || s[scan] == '\r')
+            return scan < 0 ? "" : s[..(scan + 1)];
+
+        // the last line has real content — don't strip
+        return s;
+    }
+
+    // "\n    next text"  →  "next text"   (also handles \r\n)
+    private static string StripLeadingNewline(string s)
+    {
+        int start = 0;
+
+        if (start < s.Length && s[start] == '\r') start++;
+        if (start < s.Length && s[start] == '\n') start++;
+
+        // eat indent spaces/tabs that follow the newline
+        while (start < s.Length && (s[start] == ' ' || s[start] == '\t')) start++;
+
+        return start >= s.Length ? "" : s[start..];
     }
 }
 
@@ -84,15 +164,9 @@ public class Context
 {
     private readonly Dictionary<string, object> _vars;
 
-    public Context()
-    {
-        _vars = new Dictionary<string, object>();
-    }
+    public Context() => _vars = new();
 
-    private Context(Dictionary<string, object> vars)
-    {
-        _vars = new Dictionary<string, object>(vars);
-    }
+    private Context(Dictionary<string, object> vars) => _vars = new(vars);
 
     public void Set(string key, object value) => _vars[key] = value;
 
@@ -141,7 +215,7 @@ public class VariableNode : Node
     {
         if (ctx.TryGet(_name, out var val) && val != null)
             return val.ToString()!;
-        throw new Exception($"Variable '{{_name}}' is not defined in current context.");
+        throw new Exception($"Variable '{_name}' is not defined in current context.");
     }
 }
 
@@ -154,7 +228,7 @@ public class LoopNode : Node
     public LoopNode(string[] args)
     {
         if (args.Length < 3)
-            throw new Exception("loop requires 3 args: varName from to  e.g. {{loop i 1 10}}");
+            throw new Exception("loop requires 3 args: varName from to  →  {{loop i 1 10}}");
 
         _varName = args[0];
         _from    = int.Parse(args[1]);
@@ -181,7 +255,7 @@ public class LoopNode : Node
     }
 }
 
-/// <summary>Renders its children on every iteration EXCEPT the first one.</summary>
+/// <summary>Renders children on every iteration EXCEPT the first.</summary>
 public class ExceptFirstLoopNode : Node
 {
     public override string Render(Context ctx)
@@ -196,7 +270,7 @@ public class ExceptFirstLoopNode : Node
     }
 }
 
-/// <summary>Renders its children only on the last iteration.</summary>
+/// <summary>Renders children only on the last iteration.</summary>
 public class LastLoopNode : Node
 {
     public override string Render(Context ctx)
@@ -212,7 +286,7 @@ public class LastLoopNode : Node
     }
 }
 
-/// <summary>Generic if-node: renders children when variable equals expected value.</summary>
+/// <summary>Renders children only when the named variable equals the expected value.</summary>
 public class IfNode : Node
 {
     private readonly string _varName;
@@ -221,7 +295,7 @@ public class IfNode : Node
     public IfNode(string[] args)
     {
         if (args.Length < 2)
-            throw new Exception("if requires 2 args: varName expectedValue  e.g. {{if i 5}}");
+            throw new Exception("if requires 2 args: varName expectedValue  →  {{if i 5}}");
         _varName  = args[0];
         _expected = args[1];
     }
@@ -238,31 +312,62 @@ public class IfNode : Node
     }
 }
 
+/// <summary>
+/// Collapses every newline (and surrounding whitespace) inside the block into a
+/// single space, so the entire content renders as one line.
+///
+/// Example:
+///   {{oneline}}
+///     SELECT *
+///     FROM foo
+///     WHERE id = {{i}}
+///   {{/oneline}}
+///   →  SELECT * FROM foo WHERE id = 1
+/// </summary>
+public class OnelineNode : Node
+{
+    public override string Render(Context ctx)
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var node in Children)
+            sb.Append(node.Render(ctx));
+
+        // Replace any whitespace sequence that contains at least one newline → single space
+        string result = System.Text.RegularExpressions.Regex.Replace(
+            sb.ToString(),
+            @"[ \t]*[\r\n]+[ \t]*",
+            " "
+        );
+
+        return result.Trim();
+    }
+}
+
 // ─── TAG REGISTRY ─────────────────────────────────────────────────────────────
 
 public class TagRegistry
 {
-    // block tags have open + close pairs → they get Children
-    private readonly HashSet<string> _blockTags = ["loop", "ExceptFirstLoop", "LastLoop", "if"];
+    private readonly HashSet<string> _blockTags =
+        ["loop", "ExceptFirstLoop", "LastLoop", "if", "oneline"];
 
-    // factory: tag name → node constructor
     private readonly Dictionary<string, Func<string[], Node>> _factories = new()
     {
         ["loop"]            = args => new LoopNode(args),
         ["ExceptFirstLoop"] = _    => new ExceptFirstLoopNode(),
         ["LastLoop"]        = _    => new LastLoopNode(),
         ["if"]              = args => new IfNode(args),
+        ["oneline"]         = _    => new OnelineNode(),
     };
 
-    public bool IsBlockTag(string name)  => _blockTags.Contains(name);
-    public bool IsCloseTag(string name)  => name.StartsWith('/');
+    public bool IsBlockTag(string name) => _blockTags.Contains(name);
+    public bool IsCloseTag(string name) => name.StartsWith('/');
 
     public Node Create(string name, string[] args)
     {
         if (_factories.TryGetValue(name, out var factory))
             return factory(args);
 
-        // unknown tag → treat as variable
+        // Unknown tag → treat as a variable reference
         return new VariableNode(name);
     }
 
@@ -278,7 +383,7 @@ public class TagRegistry
 
 public static class Parser
 {
-    /// <summary>Recursively parses tokens into a BlockNode tree.</summary>
+    /// <summary>Recursively parses a token queue into a BlockNode tree.</summary>
     public static BlockNode ParseBlock(Queue<Token> tokens, TagRegistry registry)
     {
         var block = new BlockNode();
@@ -294,33 +399,34 @@ public static class Parser
                 continue;
             }
 
-            // it's a tag
+            // Close tag → bubble up to parent call
             if (registry.IsCloseTag(token.Name))
-                return block; // let the parent consume the close tag
+                return block;
 
             tokens.Dequeue();
 
             if (registry.IsBlockTag(token.Name))
             {
-                // create node, then recursively parse its children
-                var node = registry.Create(token.Name, token.Args);
-                var children = ParseBlock(tokens, registry); // recurse ──────┐
-                foreach (var child in children.Children)                       // │
-                    node.Children.Add(child);                                  // │
-                                                                               // │
-                // consume the matching close tag  ◄──────────────────────────┘
+                var node     = registry.Create(token.Name, token.Args);
+                var children = ParseBlock(tokens, registry);   // ← recurse into children
+
+                foreach (var child in children.Children)
+                    node.Children.Add(child);
+
+                // Consume the matching close tag
                 if (tokens.Count > 0)
                 {
                     var closeToken = tokens.Dequeue();
                     if (!registry.IsCloseTag(closeToken.Name))
-                        throw new Exception($"Expected closing tag for '{token.Name}', got '{closeToken.Name}'");
+                        throw new Exception(
+                            $"Expected closing tag for '{token.Name}', got '{closeToken.Name}'");
                 }
 
                 block.Add(node);
             }
             else
             {
-                // self-closing tag like {{i}} or {{someVariable}}
+                // Self-closing: {{i}}, {{someVar}}, etc.
                 block.Add(registry.Create(token.Name, token.Args));
             }
         }
