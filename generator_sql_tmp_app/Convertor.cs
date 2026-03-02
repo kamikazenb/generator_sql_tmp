@@ -47,7 +47,7 @@ public static class Tokenizer
 
         while (pos < input.Length)
         {
-            int openIdx = input.IndexOf("{{", pos, StringComparison.Ordinal);
+            int openIdx = input.IndexOf("{", pos, StringComparison.Ordinal);
 
             if (openIdx == -1)
             {
@@ -58,11 +58,11 @@ public static class Tokenizer
             if (openIdx > pos)
                 tokens.Add(new Token { Type = TokenType.Text, Value = input[pos..openIdx] });
 
-            int closeIdx = input.IndexOf("}}", openIdx + 2, StringComparison.Ordinal);
+            int closeIdx = input.IndexOf("}", openIdx + 1, StringComparison.Ordinal);
             if (closeIdx == -1)
-                throw new Exception($"Unclosed '{{{{' at position {openIdx}");
+                throw new Exception($"Unclosed '{{' at position {openIdx}");
 
-            string inner = input[(openIdx + 2)..closeIdx].Trim();
+            string inner = input[(openIdx + 1)..closeIdx].Trim();
             string[] parts = inner.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
             tokens.Add(new Token
@@ -73,23 +73,12 @@ public static class Tokenizer
                 Args  = parts.Length > 1 ? parts[1..] : []
             });
 
-            pos = closeIdx + 2;
+            pos = closeIdx + 1;
         }
 
         return tokens;
     }
 
-    /// <summary>
-    /// Post-process pass: remove the newlines on the same line as block tags.
-    ///
-    /// OPEN tag  e.g. {{loop i 1 10}}:
-    ///   - strip trailing newline from text BEFORE  (rest of that line)
-    ///   - strip leading  newline from text AFTER   (tag's own line-break)
-    ///
-    /// CLOSE tag  e.g. {{/loop}}:
-    ///   - strip trailing newline from text BEFORE  (tag's own line-break)
-    ///   - do NOT touch text after — that belongs to the next content line
-    /// </summary>
     public static void StripBlockTagLines(List<Token> tokens, TagRegistry registry)
     {
         for (int i = 0; i < tokens.Count; i++)
@@ -102,48 +91,34 @@ public static class Tokenizer
 
             bool isClose = registry.IsCloseTag(t.Name);
 
-            // Only open tags strip surrounding newlines.
-            // Close tags strip nothing — their trailing \n is the iteration separator.
             if (!isClose)
             {
-                // strip the newline at end of text before this open tag
                 if (i > 0 && tokens[i - 1].Type == TokenType.Text)
                     tokens[i - 1].Value = StripTrailingNewline(tokens[i - 1].Value);
 
-                // strip the newline at start of text after this open tag
                 if (i < tokens.Count - 1 && tokens[i + 1].Type == TokenType.Text)
                     tokens[i + 1].Value = StripLeadingNewline(tokens[i + 1].Value);
             }
         }
     }
 
-    // Strips the trailing newline ONLY if the last line contains nothing but whitespace
-    // (i.e. the block tag is alone on its own line).
-    //
-    // "content\n   \n"  →  "content\n"   ← tag on its own line, strip it
-    // "content\n"       →  "content\n"   ← tag follows real content, keep
     private static string StripTrailingNewline(string s)
     {
         int end = s.Length - 1;
 
-        // must end with \n
         if (end < 0 || s[end] != '\n') return s;
         end--;
-        if (end >= 0 && s[end] == '\r') end--;  // handle \r\n
+        if (end >= 0 && s[end] == '\r') end--;
 
-        // walk back over horizontal whitespace on this last line
         int scan = end;
         while (scan >= 0 && (s[scan] == ' ' || s[scan] == '\t')) scan--;
 
-        // tag is alone on its line only if we hit a newline or the start of string
         if (scan < 0 || s[scan] == '\n' || s[scan] == '\r')
             return scan < 0 ? "" : s[..(scan + 1)];
 
-        // the last line has real content — don't strip
         return s;
     }
 
-    // "\n    next text"  →  "next text"   (also handles \r\n)
     private static string StripLeadingNewline(string s)
     {
         int start = 0;
@@ -151,7 +126,6 @@ public static class Tokenizer
         if (start < s.Length && s[start] == '\r') start++;
         if (start < s.Length && s[start] == '\n') start++;
 
-        // eat indent spaces/tabs that follow the newline
         while (start < s.Length && (s[start] == ' ' || s[start] == '\t')) start++;
 
         return start >= s.Length ? "" : s[start..];
@@ -348,13 +322,12 @@ public static class Preprocessor
     {
         var sets = new Dictionary<string, string>();
 
-        // Match {{set key value}} at start of file (can be multiple lines)
+        // Changed: Regex pattern updated to match {set key value}
         var setPattern = new System.Text.RegularExpressions.Regex(
-            @"\{\{\s*set\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+(['""]?)(.*?)\2\s*\}\}",
+            @"\{\s*set\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+(['""]?)(.*?)\2\s*\}",
             System.Text.RegularExpressions.RegexOptions.Compiled
         );
 
-        // Extract all sets
         foreach (System.Text.RegularExpressions.Match match in setPattern.Matches(input))
         {
             var key = match.Groups[1].Value;
@@ -362,14 +335,12 @@ public static class Preprocessor
             sets[key] = val;
         }
 
-        // Replace references [key] with value
         string result = input;
         foreach (var kv in sets)
         {
             result = result.Replace($"[{kv.Key}]", kv.Value);
         }
 
-        // Optionally remove the {{set ...}} lines
         result = setPattern.Replace(result, "");
 
         return result;
