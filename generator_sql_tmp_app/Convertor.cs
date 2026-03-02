@@ -7,7 +7,7 @@ public class Convertor
 
     public Convertor(string text)
     {
-        _text = text;
+        _text = Preprocessor.ApplySets(text); 
         _registry = new TagRegistry();
     }
 
@@ -342,7 +342,39 @@ public class OnelineNode : Node
         return result.Trim();
     }
 }
+public static class Preprocessor
+{
+    public static string ApplySets(string input)
+    {
+        var sets = new Dictionary<string, string>();
 
+        // Match {{set key value}} at start of file (can be multiple lines)
+        var setPattern = new System.Text.RegularExpressions.Regex(
+            @"\{\{\s*set\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+(['""]?)(.*?)\2\s*\}\}",
+            System.Text.RegularExpressions.RegexOptions.Compiled
+        );
+
+        // Extract all sets
+        foreach (System.Text.RegularExpressions.Match match in setPattern.Matches(input))
+        {
+            var key = match.Groups[1].Value;
+            var val = match.Groups[3].Value;
+            sets[key] = val;
+        }
+
+        // Replace references [key] with value
+        string result = input;
+        foreach (var kv in sets)
+        {
+            result = result.Replace($"[{kv.Key}]", kv.Value);
+        }
+
+        // Optionally remove the {{set ...}} lines
+        result = setPattern.Replace(result, "");
+
+        return result;
+    }
+}
 // ─── TAG REGISTRY ─────────────────────────────────────────────────────────────
 
 public class TagRegistry
