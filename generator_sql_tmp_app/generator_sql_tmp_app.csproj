@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
         <UseWindowsForms>true</UseWindowsForms>
         <ImplicitUsings>enable</ImplicitUsings>
-        <InformationalVersion>0.0.1.0</InformationalVersion>
+        <InformationalVersion>1.0.0.0</InformationalVersion>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Configuration)'=='Debug'">
         <OutputPath>bin\Debug\</OutputPath>
