@@ -104,7 +104,7 @@ public static class Tokenizer
 
     private static string StripTrailingNewline(string s)
     {
-        int end = s.Length - 1;
+        /*int end = s.Length - 1;
 
         if (end < 0 || s[end] != '\n') return s;
         end--;
@@ -114,21 +114,22 @@ public static class Tokenizer
         while (scan >= 0 && (s[scan] == ' ' || s[scan] == '\t')) scan--;
 
         if (scan < 0 || s[scan] == '\n' || s[scan] == '\r')
-            return scan < 0 ? "" : s[..(scan + 1)];
+            return scan < 0 ? "" : s[..(scan + 1)];*/
 
         return s;
     }
 
     private static string StripLeadingNewline(string s)
     {
-        int start = 0;
+        /*int start = 0;
 
         if (start < s.Length && s[start] == '\r') start++;
         if (start < s.Length && s[start] == '\n') start++;
 
         while (start < s.Length && (s[start] == ' ' || s[start] == '\t')) start++;
 
-        return start >= s.Length ? "" : s[start..];
+        return start >= s.Length ? "" : s[start..];*/
+        return s;
     }
 }
 
