@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing.Common" name="System.Drawing.Common, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51" />
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAIB8AAAEAIAAkEAAAFgAAACgAAAAgAAAAPgAAAAEAIAAAAAAAgA8AAIQdAACEHQAAAAAAAAAA
+        AADRiwAC0YsATNGLAMPRiwD20osA/9WPAf/flwP/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQX2550FmdGLAFDRiwDk0YsA/9GLAP/RiwD/0YsA/9OMAP/glwP/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQX/550F/+edBf/nnQX40YsAzNGLAP/RiwD/0YsA/9CJAP/RigD/0IoA/9aOAP/mnAT/550F/+ed
+        Bf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550E/+edBP/nnQX/550F/+ed
+        Bf/nnQX/550F/+edBf/nnQX/550F/+edBf/RiwD60YsA/9GLAP/UkxL/4bhn/+XDgP/kwn//5cB1/+ej
+        Gf/nnQT/550F/+edBf/nnQX/550E/+ecAv/nnAH/55wE/+edBf/nnQT/55wC/+ebAf/ooA3/6KMU/+ec
+        A//nnAL/55wC/+ecAv/nnQX/550F/+edBf/nnQX/550F/9GLAP/RiwD/0IkA/+G4aP/3+Pj/+Pn7//j5
+        /P/28ef/6qwv/+ecAv/nnQX/550F/+edBP/ooA3/67I9/+u2SP/opRr/55wD/+igDv/rsj3/7LdM//HW
+        nf/vzor/6asq/+qwOf/qsTr/6q4z/+efC//nnQX/550F/+edBf/nnQX/0YsA/9GLAP/RigD/5cOB//j5
+        +//39/f/9/f4//bw5P/qrC//55wC/+edBf/nnQX/550G/+/Ief/27+L/9e/h//PetP/pph3/78uB//bv
+        4//27+L/9vLp/+y8WP/x2ab/9vHo//Xt3P/z48D/6acf/+ecA//nnQX/550F/+edBf/RiwD/0YsA/9GK
+        AP/lw4D/+Pn7//f39//39/j/9vDk/+qsL//nnAL/550F/+edBP/oohT/9OfM//DQj//su1b/9vHo/+2/
+        Yv/16dH/8NCO/+y7Vv/28eb/7LhO//LdsP/z37f/6q81/+qsL//nnwv/550F/+edBf/nnQX/550F/9GL
+        AP/RiwD/0YoA/+XDgP/4+fv/9/f3//f3+P/28OT/6qwv/+ecAv/nnQX/550F/+egDv/twGX/6q0x/+y3
+        Sf/28un/7sJn//Xr1//uw2v/6qss//bw5P/tvVv/8t2w//LZpf/nnAP/55wC/+edBf/nnQX/550F/+ed
+        Bf/nnQX/0YsA/9GLAP/RigD/5cOA//j5+//39/f/9/f4//bw5P/qrC//55wC/+edBf/nnQX/550F/+eb
+        AP/pqyr/9OTE//Tlxv/qsDn/9ezZ/+7Ebf/qrC7/9vDk/+29W//y3bD/8tmm/+edBv/nnQX/550F/+ed
+        Bf/nnQX/550F/+edBf/RiwD/0YsA/9GKAP/lw4D/+Pn7//f39//39/j/9vDk/+qsL//nnAL/550F/+ed
+        Bf/nnAP/6asp//Tkxf/16tT/67I8/+mnH//17Nv/7sRt/+qsLv/28OT/7b1b//LdsP/y2ab/550G/+ed
+        Bf/nnQX/550F/+edBf/nnQX/550F/9GLAP/RiwD/0YoA/+XDgP/4+fv/9/f3//f3+P/28OT/6qwv/+ec
+        Av/nnQX/550F/+eeB//x1Jr/9e3b/+uxPP/nnQX/6agj//Xs2//uxG3/6qwu//bw5P/tvVv/8t2w//LZ
+        pv/nnQb/550F/+edBf/nnQX/550F/+edBf/nnQX/0YsA/9GLAP/RigD/5cOA//j5+//39/f/9/f4//bw
+        5P/qrC//55wC/+edBf/nnQT/6KIU//Tny//w0ZL/6KYc//HWnf/su1b/9evY/+7Ebv/qrC7/9vDl/+29
+        Wv/y3bD/8tmm/+edBv/nnQX/550F/+edBf/nnQX/550F/+edBf/RiwD/0YsA/9GKAP/lw4D/+Pn7//f3
+        9//39/j/9vDk/+qsL//nnAL/550F/+edBf/ooAz/8t2x//Tmyv/x1Jj/9vDk/+u1Rv/z4r7/8+PA//HV
+        nf/28OX/67M///LetP/y2qn/550G/+edBf/nnQX/550F/+edBf/nnQX/550F/9GLAP/RiwD/0YoA/+XD
+        gP/4+fv/9/f3//f3+P/28OT/6qwv/+ecAv/nnQX/550F/+ecA//rsTv/8tyu//Pjwf/uxXH/558J/+u1
+        Rf/y3bL/8+K//+7Ebv/ooA7/78p9/+/GdP/nnQb/550F/+edBf/nnQX/550F/+edBf/nnQX/0YsA/9GL
+        AP/RigD/5cOA//j5+//39/f/9/f4//bw5P/qrC//55wC/+edBf/nnQX/550F/+ecA//nnwv/6KEP/+ed
+        Bf/nnQT/55wD/+efC//ooQ//550E/+edBf/nngj/554H/+edBf/nnQX/550F/+edBf/nnQX/550F/+ed
+        Bf/RiwD/0YsA/9GKAP/lw4D/+Pn7//f39//39/j/9vDk/+qsLv/nnAL/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQT/550F/+edBf/nnQX/550F/+edBP/nnQX/550F/+edBf/nnQX/550F/+edBf/nnQX/550F/+ed
+        Bf/nnQX/550F/9GLAP/RiwD/0YoA/+XDgP/4+fv/9/f3//f3+P/28+z/67RC/+ebAP/nnAL/55wC/+ec
+        Av/nnAL/55wC/+ecAv/nnAL/55wC/+ecAv/nnAL/55wC/+ecAv/nnAL/55wC/+ecAv/nnAL/55wC/+ec
+        A//nnQX/550F/+edBf/nnQXr0YsA/9GLAP/RigD/5cOA//j5+//39/f/9/f3//f3+P/z37f/67VG/+qu
+        M//qrjT/6q40/+quNP/qrjT/6q40/+quNP/qrjT/6q40/+quNP/qrjT/6q40/+quNP/qrjT/6q40/+qu
+        NP/qrzT/56Yi/+OaBP/lmwTn550FveedBVrRiwD/0YsA/9GKAP/lw4D/+Pn7//f39//39/f/9/f3//f4
+        +f/29O//9vHo//bx6P/28ej/9vHo//bx6P/28ej/9vHo//bx6P/28ej/9vHo//bx6P/28ej/9vHo//bx
+        6P/28ef/9vHn//fz6//py5D/0owA/9SNAYznnQUK550FANGLAP/RiwD/0YoA/+XDgP/4+fv/9/f3//f3
+        9//49vL/+PXv//j18P/49vD/+Pbw//j28P/49vD/+Pbw//j28P/49vD/+Pbw//j28f/49vH/+Pbx//j2
+        8f/49vH/+Pbz//f3+P/39/j/+Pn8/+nOm//RiwD/0YsAg+edBQDnnQUA0YsA/9GLAP/RigD/5cOA//j5
+        +//39/f/9/b1//vx2f/878///O/Q//zv0P/879D//O/Q//zv0P/879D//O/Q//zv0P/879D//O/Q//zv
+        0P/879D//O/Q//zv0P/78Nf/+Pbz//f39//4+fv/6c6a/9GLAP/RiwCEAAAAAAAAAADRiwD/0YsA/9GK
+        AP/lw4D/+Pn7//f39//39vX/+vHa//zv0P/879D//O/Q//zv0P/879D//O/Q//zv0P/879D//O/Q//zv
+        0P/879D//O/Q//zv0P/879D//O/Q//vw1//49vP/9/f3//j5+//pzpr/0YsA/9GLAIQAAAAAAAAAANGL
+        AP/RiwD/0YoA/+XDgP/4+fv/9/f3//f39//39vP/+Pbw//j28P/49vD/+Pbw//j18P/49fD/+PXw//j1
+        8P/49fD/+PXw//j18P/49fD/+PXw//j18P/49e//+Pby//f39//39/f/+Pn7/+nOmv/RiwD/0YsAhAAA
+        AAAAAAAA0YsA/9GLAP/RigD/5cOA//j5+//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f3
+        +P/39/j/9/f4//f3+P/39/j/9/f4//f3+P/39/j/9/f4//f3+P/39/f/9/f3//f39//4+fv/6c6a/9GL
+        AP/RiwCFAAAAAAAAAADRiwDz0YsA/9GKAP/lw3//+Pn7//f39//39/f/9/f3//f39//39/f/9/f3//f3
+        9//39/b/9/f1//f39f/39/X/9/f2//f39v/39/b/9/f2//f39v/39/b/9/f2//f39v/39/f/9/f3//j5
+        +//pzpn/0YsA/9GLAHMAAAAAAAAAANGLAGnRiwC90YoAx+bIjeL29vj/9fX1//X19f/19fX/9/f3//f3
+        9//39/f/9/f2//ry4f/78Nf/+/DX//vw1//78Nj/+/DY//vw2P/78Nj/+/DY//vw2P/78Nj/+vLf//f3
+        9f/39/f/+Pn6/+vUp+nRiwCf0YsAHwAAAAAAAAAA0YsAANGLAAnRigAN6ODSO+bm59Xm5ub/5ubm/+bm
+        5v/w8PD/9/f3//f39//39vX/+/DW//zuy//87sz//O7M//zuzP/87sz//O7M//zuzP/87sz//O7M//zu
+        zP/779L/+Pby//f39//39/f/9vTwo9GLAATRiwAAAAAAAAAAAADRiwAA0YsAANGJAADv2rMA4+PiOOPj
+        49Pj4+P/4+Pj/+3t7f/39/f/9/f3//f39//49e3/+fPm//nz5v/58+b/+fPm//nz5v/58+b/+fPm//nz
+        5v/58+X/+fPl//n06v/39/b/9/f3//f39//39/ef0YsAANCKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOXl
+        5QDi4uIA4+PjNuPj49Hj4+P/7e3t//f39//39/f/9/f3//f3+P/39/j/9/f4//f3+P/39/j/9/f4//f3
+        +P/39/j/9/f4//f3+P/39/j/9/f4//f39//39/f/9/f3//f3958AAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAOXl5QDh4eEA5OTkNOPj483t7e3/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f3
+        9//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3mwAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAOfn5wDj4+MA4+PjOe7u7tz39/f/9/f3//f39//39/f/9/f3//f3
+        9//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f39/D39/daAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADgAAAB/AA
+        AA/4AAAP/AAAD/4AAA8=
+</value>
+  </data>
+</root>
